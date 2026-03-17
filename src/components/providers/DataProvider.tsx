@@ -10,7 +10,7 @@ interface DataContextType {
   data: DataRow[];
   schema: string[];
   activeIntent: string | null;
-  activeView: "dashboard" | "bar" | "line" | "pie" | "table";
+  activeView: "dashboard" | "bar" | "line" | "pie" | "area" | "table";
 
   datasetLoaded: boolean;
   datasetId: string | null;
@@ -35,7 +35,7 @@ interface DataContextType {
   clearData: () => void;
   setData: (rows: DataRow[]) => void;
   setKpis: (stats: KPIStats) => void;
-  setActiveView: (view: "dashboard" | "bar" | "line" | "pie" | "table") => void;
+  setActiveView: (view: "dashboard" | "bar" | "line" | "pie" | "area" | "table") => void;
   setKeys: (xKey: string | null, yKey: string | null) => void;
 }
 
@@ -53,7 +53,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<DataRow[]>([]);
   const [schema, setSchema] = useState<string[]>([]);
   const [activeIntent, setActiveIntent] = useState<string | null>(null);
-  const [activeView, setActiveView] = useState<"dashboard" | "bar" | "line" | "pie" | "table">("dashboard");
+  const [activeView, setActiveView] = useState<"dashboard" | "bar" | "line" | "pie" | "area" | "table">("dashboard");
   const [datasetId, setDatasetId] = useState<string | null>(null);
   const [xKey, setXKey] = useState<string | null>(null);
   const [yKey, setYKey] = useState<string | null>(null);
